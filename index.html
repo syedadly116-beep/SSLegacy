@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS Legacy Multi Resources | Premium HVAC Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #F1D279;
+            --gold-dark: #B8860B;
+            --dark-bg: #0A0A0A;
+            --card-bg: #161616;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .gold-text {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F1D279 50%, #B8860B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+            transition: all 0.3s ease;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(10,10,10,0.4), rgba(10,10,10,0.95));
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        .ai-badge {
+            background: linear-gradient(90deg, #D4AF37, #fde68a);
+            color: black;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .typing-loader {
+            display: inline-flex;
+            gap: 4px;
+        }
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .placeholder-bg {
+            background-color: #1a1a1a;
+            min-height: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/60175037036?text=Hi%20Thank%20you%20for%20contacting%20SS%20Legacy%20Multi%20Resources.%0A%0ATo%20provide%20you%20with%20an%20accurate%20quotation%20for%20your%20aircond%20service%2C%20kindly%20share%20the%20following%20details%3A%0A%0A%20Location%0A%20Type%20of%20property%20(house%2Fshop%2Foffice)%0A%20Type%20of%20service%20(installation%20%2F%20service)" target="_blank" class="floating-whatsapp">
+        <i data-lucide="message-circle" size="32"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 px-6 py-2">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3">
+                <img src="https://iili.io/qydq3yG.md.png" alt="SS Legacy Multi Resources Logo" class="h-12 w-auto object-contain">
+                <div class="leading-none hidden sm:block">
+                    <span class="text-xl font-bold tracking-tighter block text-white uppercase">
+                        <span class="gold-text">SS</span> LEGACY
+                    </span>
+                    <span class="text-[8px] text-gray-500 uppercase tracking-[0.35em] block mt-1">
+                        <span class="gold-text">MULTI</span> RESOURCES
+                    </span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex gap-8 text-sm font-medium tracking-widest uppercase">
+                <a href="#home" class="nav-link hover:text-[#D4AF37] transition-colors text-white">Home</a>
+                <a href="#about" class="nav-link hover:text-[#D4AF37] transition-colors text-white">About</a>
+                <a href="#services" class="nav-link hover:text-[#D4AF37] transition-colors text-white">Services</a>
+                <a href="#contact" class="nav-link hover:text-[#D4AF37] transition-colors text-white">Contact</a>
+            </div>
+
+            <a href="https://wa.me/60175037036?text=Hi%20SS%20Legacy%2C%20I%20would%20like%20to%20request%20a%20quotation." target="_blank" class="hidden md:block gold-btn px-6 py-2 rounded-sm text-black font-bold text-xs uppercase tracking-widest">
+                Get Quote
+            </a>
+
+            <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-black/95 absolute top-full left-0 w-full p-6 border-t border-gold/20">
+            <div class="flex flex-col gap-6 text-center uppercase tracking-widest text-sm">
+                <a href="#home" onclick="toggleMobileMenu()" class="text-white">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="text-white">About</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="text-white">Services</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-white">Contact</a>
+                <a href="https://wa.me/60175037036" class="gold-text font-bold">WhatsApp Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?q=80&w=2070&auto=format&fit=crop" 
+                 alt="HVAC Tech" 
+                 class="w-full h-full object-cover grayscale opacity-40 placeholder-bg">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <span class="text-[#D4AF37] uppercase tracking-[0.3em] text-sm font-semibold mb-4 block reveal">Excellence in HVAC Services</span>
+            <h1 class="text-5xl md:text-7xl mb-6 leading-tight reveal text-white">
+                Professional Air Conditioning <br>
+                <span class="gold-gradient">Solutions You Can Trust</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light reveal">
+                Installation | Servicing | Troubleshooting. Reliable cooling solutions for residential and commercial spaces in Selangor and KL.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center reveal">
+                <a href="https://wa.me/60175037036" target="_blank" class="gold-btn px-10 py-4 rounded-sm text-black font-bold uppercase tracking-widest text-sm">Get A Quote</a>
+                <a href="#services" class="border border-white/20 hover:border-[#D4AF37] text-white px-10 py-4 rounded-sm font-bold uppercase tracking-widest text-sm transition-all">Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Bar -->
+    <div class="bg-[#0c0c0c] py-12 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="reveal">
+                    <div class="text-[#D4AF37] font-bold text-4xl mb-1">3+</div>
+                    <div class="text-gray-500 text-xs uppercase tracking-widest">Years Experience</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-[#D4AF37] font-bold text-4xl mb-1">20k+</div>
+                    <div class="text-gray-500 text-xs uppercase tracking-widest">Happy Clients</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-[#D4AF37] font-bold text-4xl mb-1">24/7</div>
+                    <div class="text-gray-500 text-xs uppercase tracking-widest">Fast Support</div>
+                </div>
+                <div class="reveal">
+                    <div class="text-[#D4AF37] font-bold text-4xl mb-1">100%</div>
+                    <div class="text-gray-500 text-xs uppercase tracking-widest">Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section (Delivering Excellence) -->
+    <section id="about" class="py-24 px-6 bg-black">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative reveal">
+                <div class="absolute -top-4 -left-4 w-24 h-24 border-t-2 border-l-2 border-[#D4AF37]"></div>
+                <!-- FIXED IMAGE: Professional HVAC Servicing Tools -->
+                <img src="https://images.unsplash.com/photo-1621905252507-b354bc2a1962?q=80&w=1000&auto=format&fit=crop" 
+                     alt="Professional HVAC manifold gauges and air conditioning servicing equipment" 
+                     class="rounded-sm grayscale hover:grayscale-0 transition-all duration-700 w-full h-[450px] object-cover bg-[#1a1a1a]"
+                     onerror="this.src='https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&q=80&w=1000'">
+                <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-2 border-r-2 border-[#D4AF37]"></div>
+            </div>
+            <div class="reveal">
+                <h2 class="text-4xl md:text-5xl mb-8 leading-tight text-white">Delivering Excellence <br><span class="gold-text">Since Day One</span></h2>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    SS Legacy Multi Resources is a leading HVAC service provider dedicated to delivering high-quality air conditioning solutions. We utilize state-of-the-art diagnostic tools and high-precision servicing equipment to ensure every unit we touch performs at its peak efficiency.
+                </p>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-[#111] flex items-center justify-center text-[#D4AF37] border border-[#D4AF37]/30">
+                            <i data-lucide="check" size="18"></i>
+                        </div>
+                        <span class="text-gray-300">Precision Diagnostic Tools</span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-[#111] flex items-center justify-center text-[#D4AF37] border border-[#D4AF37]/30">
+                            <i data-lucide="check" size="18"></i>
+                        </div>
+                        <span class="text-gray-300">Certified Technical Equipment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 bg-[#080808]">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <span class="text-[#D4AF37] uppercase tracking-[0.3em] text-xs font-semibold mb-4 block">What We Do</span>
+            <h2 class="text-4xl md:text-5xl text-white">Premium Cooling <span class="gold-text">Services</span></h2>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="service-card p-10 rounded-sm reveal">
+                <div class="w-16 h-16 bg-[#0A0A0A] rounded-sm flex items-center justify-center mb-8 border border-[#D4AF37]/20">
+                    <i data-lucide="wind" class="text-[#D4AF37]" size="32"></i>
+                </div>
+                <h3 class="text-2xl mb-4 gold-text">Installation</h3>
+                <p class="text-gray-500 mb-8 text-sm leading-relaxed">Professional assembly and expert installation of new cooling units tailored to your space requirements.</p>
+            </div>
+            <div class="service-card p-10 rounded-sm reveal">
+                <div class="w-16 h-16 bg-[#0A0A0A] rounded-sm flex items-center justify-center mb-8 border border-[#D4AF37]/20">
+                    <i data-lucide="settings" class="text-[#D4AF37]" size="32"></i>
+                </div>
+                <h3 class="text-2xl mb-4 gold-text">Servicing</h3>
+                <p class="text-gray-500 mb-8 text-sm leading-relaxed">Preventative maintenance and deep cleaning to ensure your air conditioning runs at maximum efficiency.</p>
+            </div>
+            <div class="service-card p-10 rounded-sm reveal">
+                <div class="w-16 h-16 bg-[#0A0A0A] rounded-sm flex items-center justify-center mb-8 border border-[#D4AF37]/20">
+                    <i data-lucide="wrench" class="text-[#D4AF37]" size="32"></i>
+                </div>
+                <h3 class="text-2xl mb-4 gold-text">Troubleshooting</h3>
+                <p class="text-gray-500 mb-8 text-sm leading-relaxed">Rapid diagnostics for leaks, cooling failures, or unusual noises, followed by reliable long-term repairs.</p>
+            </div>
+        </div>
+
+        <!-- AI Troubleshooting Feature -->
+        <div class="max-w-4xl mx-auto reveal bg-[#0c0c0c] p-8 border border-[#D4AF37]/20 rounded-sm">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+                <div class="text-center md:text-left shrink-0">
+                    <span class="ai-badge">✨ Gemini AI Powered</span>
+                    <h3 class="text-2xl mb-2 gold-text">Self-Diagnosis Tool</h3>
+                    <p class="text-gray-500 text-sm">Describe symptoms for instant analysis.</p>
+                </div>
+                <div class="flex-grow w-full">
+                    <div class="relative">
+                        <input id="aiSymptoms" type="text" placeholder="e.g. My aircond is leaking water..." class="w-full bg-black border border-white/10 p-4 rounded-sm pr-32 text-sm outline-none focus:border-[#D4AF37] text-white">
+                        <button onclick="diagnoseSymptoms()" class="absolute right-2 top-2 gold-btn px-4 py-2 rounded-sm text-black text-xs font-bold uppercase tracking-tighter">✨ Analyze</button>
+                    </div>
+                    <div id="aiDiagnosisResult" class="mt-4 text-sm text-gray-300 hidden p-4 bg-black/50 border-l-2 border-[#D4AF37]">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-24 px-6 relative overflow-hidden bg-black">
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-[#D4AF37]/5 -skew-x-12 translate-x-1/2"></div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <span class="text-[#D4AF37] uppercase tracking-[0.3em] text-xs font-semibold mb-4 block">The Legacy Edge</span>
+                <h2 class="text-4xl md:text-5xl mb-8 text-white">Why Choose <span class="gold-text">SS Legacy?</span></h2>
+                
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="flex gap-4 p-6 bg-[#111] border border-white/5 rounded-sm hover:border-[#D4AF37]/30 transition-all">
+                        <i data-lucide="zap" class="text-[#D4AF37]"></i>
+                        <div>
+                            <h4 class="font-bold mb-1 gold-text">Fast Response Time</h4>
+                            <p class="text-gray-500 text-sm">We value your comfort. Emergency troubleshooting requests are prioritized.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-6 bg-[#111] border border-white/5 rounded-sm hover:border-[#D4AF37]/30 transition-all">
+                        <i data-lucide="tag" class="text-[#D4AF37]"></i>
+                        <div>
+                            <h4 class="font-bold mb-1 gold-text">Transparent Pricing</h4>
+                            <p class="text-gray-500 text-sm">Honest assessments with no hidden charges. Premium service at fair prices.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-6 bg-[#111] border border-white/5 rounded-sm hover:border-[#D4AF37]/30 transition-all">
+                        <i data-lucide="award" class="text-[#D4AF37]"></i>
+                        <div>
+                            <h4 class="font-bold mb-1 gold-text">Quality Workmanship</h4>
+                            <p class="text-gray-500 text-sm">Precision in every task, from minor gas refills to major centralized installs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 gap-4 reveal">
+                <div class="relative group overflow-hidden rounded-sm border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Professional HVAC Tech" 
+                         class="grayscale group-hover:grayscale-0 transition-all duration-700 w-full h-[300px] object-cover bg-[#1a1a1a]">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-black/60 backdrop-blur-sm border-t border-[#D4AF37]/20">
+                         <p class="text-[10px] gold-text uppercase tracking-widest font-bold">Safety First Standards</p>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-sm border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop" 
+                         alt="Building HVAC" 
+                         class="grayscale group-hover:grayscale-0 transition-all duration-700 w-full h-[250px] object-cover bg-[#1a1a1a]">
+                    <div class="absolute bottom-0 left-0 w-full p-4 bg-black/60 backdrop-blur-sm border-t border-[#D4AF37]/20">
+                        <p class="text-[10px] gold-text uppercase tracking-widest font-bold">Commercial Expertise</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-24 px-6 bg-[#0c0c0c] text-center border-y border-[#D4AF37]/10">
+        <div class="max-w-4xl mx-auto reveal">
+            <h2 class="text-3xl md:text-5xl mb-8 leading-tight text-white">Need Aircond Service Today?</h2>
+            <p class="text-gray-400 mb-10 text-lg">“Cooling Your Comfort, <span class="gold-text">Delivering Excellence</span>”</p>
+            <a href="https://wa.me/60175037036" target="_blank" class="gold-btn px-12 py-5 rounded-sm text-black font-bold uppercase tracking-[0.2em] text-sm inline-flex items-center gap-3">
+                <i data-lucide="phone-call" size="18"></i> Contact Us Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="pt-24 pb-12 px-6 bg-black">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 mb-24">
+            <div class="reveal">
+                <h2 class="text-4xl mb-8 text-white">Get In <span class="gold-text">Touch</span></h2>
+                <div class="space-y-8">
+                    <div class="flex items-start gap-6 group">
+                        <div class="w-12 h-12 rounded-sm bg-[#111] flex items-center justify-center text-[#D4AF37] border border-[#D4AF37]/20 group-hover:border-[#D4AF37] transition-all">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 gold-text">Our Location</h4>
+                            <p class="text-gray-500 text-sm">Unit 13-05, Avenue Crest, Jalan Jubli Perak 22/1,<br>Seksyen 22, 40300 Shah Alam, Selangor</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6 group">
+                        <div class="w-12 h-12 rounded-sm bg-[#111] flex items-center justify-center text-[#D4AF37] border border-[#D4AF37]/20 group-hover:border-[#D4AF37] transition-all">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1 gold-text">Phone Number</h4>
+                            <p class="text-gray-500 text-sm">017-503 7036</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="bg-[#0A0A0A] border border-[#D4AF37]/10 p-8 rounded-sm reveal">
+                <div class="mb-6 flex items-center justify-between">
+                    <h4 class="font-bold uppercase tracking-widest text-xs text-gray-400">Request A Quote</h4>
+                    <button onclick="aiRecommendService()" class="text-[10px] gold-btn text-black px-3 py-1 rounded-full font-bold uppercase tracking-widest flex items-center gap-1">✨ AI Suggest Service</button>
+                </div>
+                <form id="contactForm" class="grid grid-cols-1 gap-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" id="firstName" placeholder="First Name" class="bg-[#111] border border-white/10 p-4 rounded-sm outline-none focus:border-[#D4AF37] text-white text-sm">
+                        <input type="text" id="lastName" placeholder="Last Name" class="bg-[#111] border border-white/10 p-4 rounded-sm outline-none focus:border-[#D4AF37] text-white text-sm">
+                    </div>
+                    <select id="serviceSelect" class="bg-[#111] border border-white/10 p-4 rounded-sm outline-none focus:border-[#D4AF37] text-gray-400 text-sm">
+                        <option value="">Select Service</option>
+                        <option value="Installation">Installation</option>
+                        <option value="Servicing">Servicing</option>
+                        <option value="Repair">Repair / Troubleshooting</option>
+                        <option value="Chemical Wash">Chemical Wash</option>
+                    </select>
+                    <textarea id="messageArea" rows="4" placeholder="How can we help you?" class="bg-[#111] border border-white/10 p-4 rounded-sm outline-none focus:border-[#D4AF37] text-white text-sm"></textarea>
+                    <button type="button" onclick="submitToWhatsApp()" class="gold-btn py-4 font-bold uppercase tracking-widest text-black">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <img src="https://iili.io/qydq3yG.md.png" alt="Logo" class="h-8 w-auto grayscale brightness-150">
+                <div class="leading-tight">
+                    <span class="font-bold tracking-tighter text-sm uppercase block text-white"><span class="gold-text">SS</span> LEGACY</span>
+                    <span class="text-[8px] text-gray-500 uppercase tracking-widest"><span class="gold-text">MULTI</span> RESOURCES</span>
+                </div>
+            </div>
+            <p class="text-gray-600 text-[10px] uppercase tracking-widest">&copy; 2025 SS Legacy Multi Resources.</p>
+        </div>
+    </footer>
+
+    <script>
+        const apiKey = ""; 
+
+        async function callGemini(prompt, systemPrompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || "Consultation ready.";
+            } catch (e) { return "Consultation ready."; }
+        }
+
+        async function diagnoseSymptoms() {
+            const input = document.getElementById('aiSymptoms');
+            const resultBox = document.getElementById('aiDiagnosisResult');
+            if (!input.value.trim()) return;
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = 'Analyzing...';
+            const analysis = await callGemini(input.value, "You are an HVAC expert. Give a 1-sentence diagnostic tip.");
+            resultBox.innerHTML = `<strong>Insight:</strong> ${analysis}`;
+        }
+
+        async function aiRecommendService() {
+            const message = document.getElementById('messageArea').value;
+            const select = document.getElementById('serviceSelect');
+            if (!message.trim()) return;
+            const recommended = await callGemini(message, "Pick ONE: Installation, Servicing, Repair, Chemical Wash.");
+            const match = Array.from(select.options).find(o => recommended.toLowerCase().includes(o.value.toLowerCase()));
+            if (match) select.value = match.value;
+        }
+
+        function submitToWhatsApp() {
+            const firstName = document.getElementById('firstName').value;
+            const service = document.getElementById('serviceSelect').value;
+            const message = document.getElementById('messageArea').value;
+            const text = `Hi SS Legacy, I'm ${firstName}. Service: ${service}. Note: ${message}`;
+            window.open(`https://wa.me/60175037036?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        lucide.createIcons();
+
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) reveals[i].classList.add("active");
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>
